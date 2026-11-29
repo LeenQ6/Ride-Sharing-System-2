@@ -24,7 +24,8 @@
 
 		for ( int i = 3 ; i < 7 ; i++)
 		if ( !Character.isDigit(vehiclePlate.charAt(i)))
-		throw new IllegalArgumentException("The Vehicle Plate Must End With 4 Digits");} 
+		throw new IllegalArgumentException("The Vehicle Plate Must End With 4 Digits");
+      } 
 
 		public VehicleType getVehicleType(){
 		return vehicleType;}
@@ -33,5 +34,5 @@
 		return this.id - other.getId();}
 
 		public String toString(){
-		return super.toString()+" ,vehicle Plate: " +vehiclePlate+" ,vehicle Type: " +vehicleType;}
+		return super.toString()+", vehicle Plate: " +vehiclePlate+", vehicle Type: " +vehicleType;}
 		}
