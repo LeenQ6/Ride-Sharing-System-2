@@ -5,7 +5,8 @@ private String homeCity ;
 public Rider(int id , String name , String email , String phoneNumber , String homeCity ){
 super(id , name , phoneNumber);
 this.email = email ; 
-this.homeCity = homeCity;}
+this.homeCity = homeCity;
+}
 
 public String getEmail(){
 return email;}
