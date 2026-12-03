@@ -7,19 +7,19 @@ public class DateTime implements IDateTime{
 
    public DateTime(int year, int month, int day, int hour, int minute){
       if(year<1)
-         return;
+         throw new IllegalArgumentException("Invalid year");;
          
       if (month <1 || month >12)
-         return;
+         throw new IllegalArgumentException("Invalid month");;
    
       if(day<1 || day>31)
-         return;
+         throw new IllegalArgumentException("Invalid day");;
    
       if(hour<0 || hour>23)
-         return;
+         throw new IllegalArgumentException("Invalid hour");;
    
       if(minute<0 || minute>59)
-         return;
+         throw new IllegalArgumentException("Invalid minute");
    
       this.year=year;
       this.month=month;
