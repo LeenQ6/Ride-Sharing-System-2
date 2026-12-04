@@ -4,15 +4,17 @@ public class TimeSlot implements ITimeSlot{
    IDateTime end;
 
    public TimeSlot(IDateTime start, IDateTime end){
+      if(start==null || end==null || start.compareTo(end)>=0)
+         throw new IllegalArgumentException("start must be before end");
       this.start =start;
       this.end=end;
    
    }
 
    public int compareTo(ITimeSlot o){
-      if(this.end.compareTo(o.getStart())<0)
+      if(this.end.compareTo(o.getStart())<=0)
          return -1;
-      if(this.start.compareTo(o.getEnd()) >0)
+      if(this.start.compareTo(o.getEnd()) >=0)
          return 1;
       return 0;
    

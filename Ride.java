@@ -1,6 +1,5 @@
 public abstract class Ride implements IRide{
 
-   private static int idCounter=1;
    protected final int rideId;
    protected final ITimeSlot RTimeSlot;
    protected String pickupLocation;
@@ -8,9 +7,8 @@ public abstract class Ride implements IRide{
    protected IDriver driver;
    
 
-   public Ride(int rideID, String pickupLocation ,String dropoffLocation ,ITimeSlot slot,IDriver driver){
-   
-      this.rideId=idCounter++;
+   public Ride(int rideId, String pickupLocation ,String dropoffLocation ,ITimeSlot slot,IDriver driver){
+      this.rideId=rideId;
       this.pickupLocation=pickupLocation;
       this.dropoffLocation=dropoffLocation;
       this.driver=driver;
