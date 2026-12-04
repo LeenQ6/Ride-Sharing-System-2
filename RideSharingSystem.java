@@ -9,7 +9,7 @@ public class RideSharingSystem implements IRideSharingSystem{
    IBST<String, IBST<Integer, IRider>> Riders_by_name;
    IBST<String, IBST<Integer, IRider>> Riders_by_homeCity;
 //Rides
-   BST<Integer, IRide> Rides_by_Id;
+   IBST<Integer, IRide> Rides_by_Id;
    IBST<String, IBST<Integer, IRide>> Rides_by_pickUp_location;
    IBST<IDateTime, IBST<Integer, IRide>> Rides_by_pickUp_Datetime;
 
@@ -146,7 +146,7 @@ public class RideSharingSystem implements IRideSharingSystem{
    
       boolean foundName = Riders_by_name.findKey(rider.getName());
       if (!foundName){
-         IBST<Integer, IRider> inner_tree = new BSR<Integer, IRider>();
+         IBST<Integer, IRider> inner_tree = new BST<Integer, IRider>();
          inner_tree.insert(rider.getId(), rider);
          Riders_by_name.insert(rider.getName(), inner_tree);
          return true;}
@@ -161,7 +161,7 @@ public class RideSharingSystem implements IRideSharingSystem{
    
       boolean foundHomeCity = Riders_by_homeCity.findKey(rider.getHomeCity());
       if (!foundHomeCity){
-         IBST<Integer, IRider> inner_tree = new BSR<Integer, IRider>();
+         IBST<Integer, IRider> inner_tree = new BST<Integer, IRider>();
          inner_tree.insert(rider.getId(), rider);
          Riders_by_homeCity.insert(rider.getHomeCity(), inner_tree);
          return true;}
@@ -198,7 +198,7 @@ public class RideSharingSystem implements IRideSharingSystem{
    }
 //Get all riders, stored by id
    public LinkedList<IRider> getAllRiders (){
-      return Riders_by_Id.inOrder;}
+      return Riders_by_Id.inOrder();}
 
 //Remove Rider
    public boolean removeRider (int riderId){
@@ -218,11 +218,12 @@ public class RideSharingSystem implements IRideSharingSystem{
             while (true){
                IRide ride = rider_rides.retrieve();
                if (ride instanceof PrivateRide)
-                  cancelRide (ride.getId());
+                  cancelRide (ride.getRideId());
                else{
                   ((SharedRide)ride).removeParticipantById (riderId);
                   if (((SharedRide)ride).getParticipants().empty())
-                     cancelRide (ride.getId());}
+                     cancelRide (ride.getRideId());
+                     }
             
                if (!rider_rides.last())
                   rider_rides.findnext();
@@ -234,7 +235,7 @@ public class RideSharingSystem implements IRideSharingSystem{
          boolean foundName = Riders_by_name.findKey (rider.getName());
       
          if (foundName){
-            IBST <Integer, IRider> inner_tree1 = Riders_by_name.retireve();
+            IBST <Integer, IRider> inner_tree1 = Riders_by_name.retrieve();
             inner_tree1.removeKey (rider.getId());
             if (inner_tree1.empty())
                Riders_by_name.removeKey (rider.getName());}
@@ -242,27 +243,27 @@ public class RideSharingSystem implements IRideSharingSystem{
          boolean foundHomeCity = Riders_by_homeCity.findKey (rider.getHomeCity());
       
          if (foundHomeCity){
-            IBST <Integer, IRider> inner_tree2 = Riders_by_homeCity.retireve();
+            IBST <Integer, IRider> inner_tree2 = Riders_by_homeCity.retrieve();
             inner_tree2.removeKey (rider.getId());
             if (inner_tree2.empty())
                Riders_by_homeCity.removeKey (rider.getHomeCity());}
          return true;
-      }
+         }
    }
 //Add Driver
    public boolean addDriver (IDriver driver){
       if (driver == null)
          return false;
    
-      boolean added1 = add_driver_by_Id (driver);
-      if (!added1)
-         return false;
-      boolean added2 = add_driver_by_vehiclePlate (driver);
-      if (!added2)
-         return false;
-      else{
-         add_driver_by_vehicleType (dreiver);
-         return true;}
+    if (Drivers_by_Id.findKey(driver.getId()))
+    return false;
+    if (Drivers_by_vehiclePlate.findKey(driver.getVehiclePlate()))
+    return false;
+    
+    add_driver_by_Id (driver);
+    add_driver_by_vehiclePlate (driver);
+    add_driver_by_vehicleType (driver); 
+    return true;   
    }
 
    private boolean add_driver_by_Id (IDriver driver){
@@ -279,13 +280,13 @@ public class RideSharingSystem implements IRideSharingSystem{
    
       boolean foundVehicleType = Drivers_by_vehicleType.findKey(driver.getVehicleType());
       if (!foundVehicleType){
-         IBST<Integer, IDriver> inner_tree = new BSR<Integer, IDriver>();
+         IBST<Integer, IDriver> inner_tree = new BST<Integer, IDriver>();
          inner_tree.insert(driver.getId(), driver);
          Drivers_by_vehicleType.insert(driver.getVehicleType(), inner_tree);
          return true;}
       
       else{
-         IBST<Integer, IRider> inner_tree = Drivers_by_vehicleType.retrieve();
+         IBST<Integer, IDriver> inner_tree = Drivers_by_vehicleType.retrieve();
          inner_tree.insert(driver.getId(), driver);
          return true;}
    }
@@ -322,7 +323,7 @@ public class RideSharingSystem implements IRideSharingSystem{
          IDriver driver = Drivers_by_Id.retrieve();
          IBST <ITimeSlot, IRide> schedule = driver.getSchedule();
       
-         if (!schedule.empty())
+         if (!schedule.empty()){
             LinkedList <IRide> driver_rides = schedule.inOrder();
       
          driver_rides.findfirst();
@@ -330,7 +331,7 @@ public class RideSharingSystem implements IRideSharingSystem{
          while (true){
          
             IRide ride = driver_rides.retrieve();
-            cancelRide (ride.getId());
+            cancelRide (ride.getRideId());
          
             if (!driver_rides.last())
                driver_rides.findnext();
@@ -347,12 +348,13 @@ public class RideSharingSystem implements IRideSharingSystem{
       boolean foundVehicleType = Drivers_by_vehicleType.findKey (driver.getVehicleType());
    
       if (foundVehicleType){
-         IBST <Integer, IDriver> inner_tree = Drivers_by_vehicleType.retireve();
+         IBST <Integer, IDriver> inner_tree = Drivers_by_vehicleType.retrieve();
          inner_tree.removeKey (driver.getId());
          if (inner_tree.empty())
             Drivers_by_vehicleType.removeKey (driver.getVehicleType());}
    
       return true;
+      }
    }
 
 
@@ -379,21 +381,21 @@ public class RideSharingSystem implements IRideSharingSystem{
    
       if(inners.empty())
          return result;
-      inners.findFirst();
+      inners.findfirst();
       while(true){
          LinkedList<IRide> rides=inners.retrieve().inOrder();
          if(!rides.empty()){
-            rides.findFirst();
+            rides.findfirst();
             while(true){
                result.insert(rides.retrieve());
                if(rides.last())
                   break;
-               rides.findNext();
+               rides.findnext();
             }//end 
          }//end if
          if(inners.last())
             break;
-         inners.findNext();
+         inners.findnext();
       }//end while
       return result;
    }//end method
@@ -405,21 +407,21 @@ public class RideSharingSystem implements IRideSharingSystem{
    
       if(inners.empty())
          return result;
-      inners.findFirst();
+      inners.findfirst();
       while(true){
          LinkedList<IRide> rides=inners.retrieve().inOrder();
          if(!rides.empty()){
-            rides.findFirst();
+            rides.findfirst();
             while(true){
                result.insert(rides.retrieve());
                if(rides.last())
                   break;
-               rides.findNext();
+               rides.findnext();
             }//end 
          }//end if
          if(inners.last())
             break;
-         inners.findNext();
+         inners.findnext();
       }//end while
       return result;
    }//end method
@@ -429,24 +431,24 @@ public class RideSharingSystem implements IRideSharingSystem{
    
       if(!Riders_by_name.findKey(riderName))
          return found.inOrder();
-      LinkedList<IRider> riders=Riders_by_name.retrive().inOrder();
+      LinkedList<IRider> riders=Riders_by_name.retrieve().inOrder();
    
-      riders.findFirst();
+      riders.findfirst();
       while(true){
          LinkedList<IRide> schedule=riders.retrieve().getSchedule().inOrder();
          if(!schedule.empty()){
-            schedule.findFirst();
+            schedule.findfirst();
             while(true){
-               Iride ride=schedule.retrive();
+               IRide ride=schedule.retrieve();
                found.insert(ride.getRideId(), ride);
                if(schedule.last())
                   break;
-               schedule.findNext();
+               schedule.findnext();
             }//end
          }//end if
          if(riders.last())
             break;
-         riders.findNext();
+         riders.findnext();
       
       }//end while
       return found.inOrder();
