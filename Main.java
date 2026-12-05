@@ -9,9 +9,9 @@ public class Main {
 
  // Loads the three CSV files, then runs the menu until the user chooses 0.
  public static void main(String[] args) {
-	 system.loadRidersFromCSV("/Users/kadiabdulhakim/Downloads/Phase 1/riders_100.csv");
-		system.loadDriversFromCSV("/Users/kadiabdulhakim/Downloads/Phase 1/drivers_30.csv");
-		system.loadRidesFromCSV("/Users/kadiabdulhakim/Downloads/Phase 1/rides_40.csv");
+	 printLoaded(system.loadRidersFromCSV("riders_100.csv"), "riders", "riders_100.csv");
+    printLoaded(system.loadDriversFromCSV("drivers_30.csv"), "drivers", "drivers_30.csv");
+    printLoaded(system.loadRidesFromCSV("rides_40.csv"), "rides", "rides_40.csv");
      int choice;
      do {
          printMenu();
@@ -344,4 +344,3 @@ public class Main {
      }
  }
 }
-
