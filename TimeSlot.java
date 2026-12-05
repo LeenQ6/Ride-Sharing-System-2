@@ -1,7 +1,7 @@
 public class TimeSlot implements ITimeSlot{
 
-   IDateTime start;
-   IDateTime end;
+   private IDateTime start;
+   private IDateTime end;
 
    public TimeSlot(IDateTime start, IDateTime end){
       if(start==null || end==null || start.compareTo(end)>=0)
